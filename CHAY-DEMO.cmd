@@ -5,7 +5,7 @@ chcp 65001 >nul
 pushd "%~dp0" || exit /b 1
 where.exe node.exe >nul 2>&1
 if errorlevel 1 (
-  echo Cần cài Node.js 22.13 trở lên để mở ứng dụng.
+  echo Cần cài Node.js 22.18 trở lên để mở ứng dụng.
   goto :fail
 )
 where.exe npm.cmd >nul 2>&1
@@ -13,9 +13,9 @@ if errorlevel 1 (
   echo Cần cài npm đi kèm Node.js.
   goto :fail
 )
-node.exe -e "const [m,n]=process.versions.node.split('.').map(Number); process.exit(m>22 || m===22 && n>=13 ? 0 : 1)"
+node.exe -e "const [m,n]=process.versions.node.split('.').map(Number); process.exit(m>22 || m===22 && n>=18 ? 0 : 1)"
 if errorlevel 1 (
-  echo Cần cập nhật Node.js lên 22.13 trở lên.
+  echo Cần cập nhật Node.js lên 22.18 trở lên.
   goto :fail
 )
 if not exist "backend\node_modules\@nestjs\core\package.json" (

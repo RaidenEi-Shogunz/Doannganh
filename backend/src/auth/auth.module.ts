@@ -7,7 +7,7 @@ import { UsersModule } from '../users/users.module';
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { RolesGuard } from './guards/roles.guard';
-import { jwtSecret } from './jwt.config';
+import { jwtSecret, tokenLifetimeSeconds } from './jwt.config';
 
 @Module({
   imports: [
@@ -15,7 +15,7 @@ import { jwtSecret } from './jwt.config';
     PassportModule.register({ defaultStrategy: 'jwt' }),
     JwtModule.register({
       secret: jwtSecret,
-      signOptions: { expiresIn: process.env.JWT_EXPIRES_IN || '8h' },
+      signOptions: { expiresIn: tokenLifetimeSeconds(process.env.JWT_EXPIRES_IN) },
     }),
   ],
   controllers: [AuthController],
