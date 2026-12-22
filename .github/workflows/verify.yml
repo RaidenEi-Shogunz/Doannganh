@@ -1,0 +1,82 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+env:
+  TUTOR_EXTERNAL_ENABLED: 'false'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg16
+        env:
+          POSTGRES_USER: qldt_test
+          POSTGRES_PASSWORD: ci-${{ github.run_id }}-${{ github.run_attempt }}
+        ports:
+          - '127.0.0.1:5432:5432'
+        options: >-
+          --health-cmd "pg_isready -U qldt_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      - run: node scripts/check-public.cjs --history
+      - run: npm --prefix backend ci
+      - run: npm --prefix frontend ci
+      - run: npm --prefix backend run lint
+      - run: npm --prefix backend run typecheck
+      - run: npm run build:all
+      - run: npm --prefix backend test -- --runInBand --coverage --coverageReporters=text-summary
+      - name: Tra cứu và đối chiếu nguồn Tutor
+        run: |
+          npm run test:review
+          node backend/test/rag-benchmark.js
+          node backend/test/tutor-cases.js
+          for suite in exam panel; do
+            node backend/test/tutor-exam.cjs predict "backend/test/tutor-$suite.questions.json" "tutor-results-$suite.json"
+            node backend/test/tutor-exam.cjs grade "tutor-results-$suite.json" "backend/test/tutor-$suite.labels.json" --regression
+          done
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: PostgreSQL, nâng cấp dữ liệu, phân quyền và trình duyệt
+        run: |
+          node backend/e2e_real_test.js
+          node backend/e2e_real_test.js --from-controls
+          node backend/e2e_real_test.js --upgrade
+          node backend/e2e_real_test.js --from-release --browser --sla-benchmark
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: 5432
+          DB_USER: qldt_test
+          DB_PASSWORD: ci-${{ github.run_id }}-${{ github.run_attempt }}
+          E2E_REQUIRE_PGVECTOR: 1
+  docker-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Khởi động bộ dữ liệu mẫu và kiểm tra qua Nginx
+        run: |
+          node scripts/setup.cjs compose
+          docker compose -f docker-compose.yml config --quiet
+          export DEMO_DB_PASSWORD="$(openssl rand -hex 36)"
+          trap 'docker compose -f compose.demo.yaml down --volumes' EXIT
+          docker compose -f compose.demo.yaml up --build --wait --wait-timeout 150
+          curl --silent --fail --retry 10 --retry-connrefused --retry-delay 2 -o /dev/null http://127.0.0.1:8080/
+          node scripts/check-demo.cjs
