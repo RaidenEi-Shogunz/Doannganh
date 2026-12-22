@@ -1,0 +1,259 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --paper: #f2f0e9;
+    --paper-raised: #fbfaf6;
+    --ink: #192c25;
+    --forest: #203a30;
+    --brass: #9b743e;
+    --rule: #d9d7cc;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-variant-numeric: tabular-nums;
+    @apply bg-[#f5f5f0] text-slate-800 font-sans antialiased;
+    scrollbar-color: #aaa99d transparent;
+    scrollbar-width: thin;
+  }
+
+  svg {
+    max-width: 100%;
+    vertical-align: middle;
+  }
+
+  ::selection {
+    background-color: #365d43;
+    color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans tracking-[-.015em] text-slate-900 font-semibold;
+  }
+
+  h1 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  input:user-invalid, select:user-invalid, textarea:user-invalid {
+    @apply border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/20;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn-primary, .btn-secondary, .btn-accent, .input-field { min-height: 44px; }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#214e41] px-4 py-2.5 text-sm font-semibold text-white
+           transition-colors duration-150 hover:bg-brand-900 active:bg-brand-900 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white
+           transition-colors duration-150 hover:bg-emerald-800;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700
+           transition-all duration-200 hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500
+           transition-all duration-150 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15;
+  }
+  
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white p-4 sm:p-6;
+  }
+
+  .panel-title {
+    @apply font-display text-xl font-medium tracking-tight text-slate-900;
+  }
+
+  .table-scroll {
+    @apply overflow-x-auto rounded-lg border border-slate-300 bg-paper-raised;
+  }
+
+
+  .app-canvas {
+    background-color: #f6f6f2;
+  }
+
+
+
+  .app-surface {
+    background-color: var(--paper-raised);
+  }
+
+  .app-rule {
+    border-color: var(--rule);
+  }
+
+  .eyebrow {
+    color: #53685b;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .folio-index {
+    color: #79582d;
+    font-family: "Fira Code Variable", monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .data-table :is(th,td) { padding: .78rem .85rem; }
+  .data-table thead { background: #efeee6; }
+  .data-table tbody th { font-size: .86rem; }
+  .data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .data-table thead th {
+    color: #48584f;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .data-table tbody tr + tr td {
+    border-top: 1px solid var(--rule);
+  }
+
+  .data-table tbody tr:hover td {
+    background-color: #f7f6f0;
+  }
+
+
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalEnter {
+  from { opacity: 0; transform: scale(0.97) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes subtlePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(0.96); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal {
+  animation: modalEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-drawer {
+  animation: slideInRight 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-subtle-pulse {
+  animation: subtlePulse 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(241, 245, 249, 0) 0%, rgba(226, 232, 240, 0.6) 50%, rgba(241, 245, 249, 0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-shimmer, .animate-subtle-pulse {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #aaa99d;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #777b72;
+}
+
+@media print {
+  body:has(.print-document) {
+    margin: 0;
+    background: white;
+  }
+
+  body:has(.print-document) :not(.print-document):not(.print-document *):not(:has(.print-document)) {
+    display: none !important;
+  }
+
+  body:has(.print-document) :has(.print-document) {
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: white !important;
+    box-shadow: none !important;
+  }
+
+  .print-document {
+    margin: 0;
+    color: black;
+  }
+
+  .print-document tr {
+    break-inside: avoid;
+  }
+}
