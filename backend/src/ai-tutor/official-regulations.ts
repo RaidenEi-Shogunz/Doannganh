@@ -1,0 +1,80 @@
+import { TrinhDo } from '../common/enums';
+
+export interface RegulationTags {
+  intent?: 'application' | 'researchTime' | 'grading' | 'training' | 'report' | 'leave';
+  trinhDo?: TrinhDo;
+  chuDeTraCuu?: 'hoiDong' | 'phanBien' | 'chuyenTiep';
+}
+
+export const regulationSources = {
+  tt18: ['18/2021/TT-BGDĐT', 'Quy chế tuyển sinh và đào tạo trình độ tiến sĩ',
+    'https://congbao.chinhphu.vn/tai-ve-van-ban-so-18-2021-tt-bgddt-33987-36221', '2021-06-28', '2021-08-15'],
+  tt23: ['23/2021/TT-BGDĐT', 'Quy chế tuyển sinh và đào tạo trình độ thạc sĩ',
+    'https://vanban.chinhphu.vn/default.aspx?docid=204050&pageid=27160', '2021-08-30', '2021-10-15'],
+  tt53: ['53/2026/TT-BGDĐT', 'Quy chế tuyển sinh và đào tạo sau đại học',
+    'https://vanban.chinhphu.vn/?docid=218880&pageid=27160', '2026-06-30', '2026-06-30'],
+  tt95: ['95/2026/TT-BGDĐT', 'Sửa đổi quy chế tuyển sinh và đào tạo sau đại học',
+    'https://vanban.chinhphu.vn/?classid=1&docid=220267&pageid=27160', '2026-11-11', '2026-11-11'],
+} as const;
+
+type Summary = readonly [keyof typeof regulationSources, string, string, string, readonly string[], RegulationTags?];
+
+export const regulationSummaries: readonly Summary[] = [
+  ['tt18', '3', 'Thời gian đào tạo tiến sĩ',
+    'Thời gian chuẩn là 36–48 tháng theo quy định của cơ sở. Có thể hoàn thành sớm không quá 12 tháng so với kế hoạch toàn khóa. Mốc tối đa 72 tháng tính từ quyết định công nhận nghiên cứu sinh đến khi hoàn thành thủ tục trình luận án cho cơ sở đào tạo, trước phản biện độc lập và trước khi lập hội đồng, không tính tới ngày họp.',
+    ['thời gian đào tạo', 'gia hạn', '72 tháng', 'tháng 72', 'trình luận án', '6 năm', 'thời hạn'], { intent:'training' }],
+  ['tt18', '5 và 6', 'Tiêu chuẩn và định mức người hướng dẫn',
+    'Một nghiên cứu sinh có một hoặc hai người hướng dẫn. Định mức hướng dẫn độc lập đồng thời tối đa 07 nghiên cứu sinh với giáo sư, 05 với phó giáo sư hoặc tiến sĩ khoa học, 03 với tiến sĩ. Đồng hướng dẫn một nghiên cứu sinh được quy đổi 0,5 suất hướng dẫn độc lập.',
+    ['hướng dẫn', 'cùng hướng dẫn', 'định mức', 'giáo sư', 'phó giáo sư', 'tiến sĩ khoa học']],
+  ['tt18', '7', 'Điều kiện ngoại ngữ dự tuyển tiến sĩ',
+    'Điều 7 quy định yêu cầu ngoại ngữ đầu vào và các loại văn bằng, chứng chỉ minh chứng. Khi dùng chứng chỉ, đối chiếu mức điểm và hiệu lực theo phụ lục của văn bản và thông báo tuyển sinh. Chuẩn đầu ra cần tra theo chương trình đào tạo áp dụng.',
+    ['ngoại ngữ', 'ielts', 'vstep', 'tiếng anh', 'tuyển sinh tiến sĩ']],
+  ['tt18', '12', 'Báo cáo tiến độ định kỳ của nghiên cứu sinh',
+    'Theo khoản 2, nghiên cứu sinh thực hiện kế hoạch đã được thông qua và báo cáo tiến độ, kết quả học tập và nghiên cứu cho đơn vị chuyên môn mỗi 6 tháng.',
+    ['tiến độ', 'báo cáo', '6 tháng', 'nửa năm', 'định kỳ', 'kế hoạch nghiên cứu'], { intent:'report' }],
+  ['tt18', '14', 'Điều kiện đánh giá tại đơn vị chuyên môn',
+    'Cần hoàn thành học phần và có bản thảo được người hướng dẫn đồng ý. Nghiên cứu sinh là tác giả chính của công bố liên quan đến luận án, tổng điểm tối thiểu 2,0 tính theo điểm tối đa của Hội đồng Giáo sư nhà nước. Điểm d khoản 1 quy định các phương án minh chứng thay thế.',
+    ['công bố', 'bài báo', 'isi', 'scopus', 'học phần', 'điều kiện bảo vệ']],
+  ['tt18', '15', 'Phản biện độc lập luận án',
+    'Luận án được gửi tới hai phản biện độc lập ngoài cơ sở. Nếu một người không đồng ý, cơ sở lấy thêm một ý kiến. Danh tính phản biện được giữ kín với nghiên cứu sinh và người hướng dẫn.',
+    ['phản biện độc lập', 'phản biện kín', '02 phản biện'], { chuDeTraCuu: 'phanBien' }],
+  ['tt18', '16', 'Hội đồng luận án và kiểm soát đạo văn',
+    'Hội đồng có ít nhất 5 người, ít nhất 2 người ngoài cơ sở và tối đa 2 người chưa là GS/PGS. Cần một phản biện nội bộ và một phản biện ngoài cơ sở. Luận án được thông qua nếu nhiều nhất một thành viên có mặt bỏ phiếu không đồng ý về chuyên môn. Ngưỡng tương đồng và công cụ kiểm soát đạo văn cần tra theo quy định của cơ sở đào tạo.',
+    ['hội đồng', 'thành viên', 'biểu quyết', 'đạo văn', 'trùng lặp', '20%', 'liêm chính'], { chuDeTraCuu: 'hoiDong' }],
+  ['tt23', '9 và 12', 'Bảo vệ luận văn và xét tốt nghiệp thạc sĩ',
+    'Học viên cần hoàn thành học phần, nộp luận văn, được người hướng dẫn đồng ý và đáp ứng yêu cầu của cơ sở để bảo vệ. Hội đồng có ít nhất 5 người và điểm luận văn đạt từ 5,5/10. Minh chứng ngoại ngữ theo chuẩn đầu ra được kiểm tra trước khi xét tốt nghiệp.',
+    ['thạc sĩ', 'luận văn', 'điểm luận văn', 'bao nhiêu điểm', 'chấm điểm', '5,5', 'ngoại ngữ', 'hội đồng thạc sĩ', 'điều kiện tốt nghiệp'], { intent:'grading', chuDeTraCuu: 'hoiDong' }],
+  ['tt23', '13', 'Nghỉ học tạm thời và bảo lưu kết quả thạc sĩ',
+    'Điều 13 quy định các trường hợp xin nghỉ và bảo lưu. Với lý do cá nhân khác, học viên cần hoàn thành ít nhất một học kỳ và không thuộc diện xem xét buộc thôi học hoặc kỷ luật. Thời gian nghỉ vì lý do cá nhân tính vào thời gian tối đa hoàn thành khóa học.',
+    ['bảo lưu', 'tạm nghỉ', 'lý do riêng', 'tạm dừng', 'nghỉ học', 'thạc sĩ'], { intent:'leave' }],
+  ['tt53', '2 và 34', 'Khóa áp dụng và điều khoản chuyển tiếp',
+    'Thông tư 53/2026 áp dụng với các khóa thông báo tuyển sinh từ 01/01/2027. Theo Điều 19 Thông tư 95/2026, với khóa có thông báo tuyển sinh trước 01/01/2027, cơ sở được tiếp tục áp dụng quy chế 2021 cho đến khi người học hoàn thành khóa học.',
+    ['chuyển tiếp', 'thông tư mới', 'thông tư 53', '2027', 'khóa áp dụng', 'thay thế', 'hiệu lực'], { chuDeTraCuu: 'chuyenTiep' }],
+  ['tt53', '11', 'Hội đồng luận văn thạc sĩ theo quy chế 2026',
+    'Hội đồng có số thành viên lẻ, ít nhất 3 người, với trình độ tiến sĩ trở lên và chuyên môn phù hợp. Cơ sở quy định hình thức đánh giá và tổ chức đánh giá trong tối đa 3 tháng kể từ khi học viên nộp dự thảo.',
+    ['thạc sĩ', 'luận văn', 'hội đồng', '3 người'], { trinhDo: TrinhDo.ThacSi, chuDeTraCuu: 'hoiDong' }],
+  ['tt53', '17', 'Người hướng dẫn nghiên cứu sinh theo quy chế 2026',
+    'Mỗi nghiên cứu sinh có một hoặc hai người hướng dẫn, trong đó ít nhất một người cơ hữu hoặc đồng cơ hữu. Định mức theo quy định xác định số lượng tuyển sinh của Bộ đối với từng ngành. Đồng hướng dẫn quy đổi 0,5 suất hướng dẫn độc lập.',
+    ['hướng dẫn', 'định mức', 'giảng viên', 'đồng hướng dẫn'], { trinhDo: TrinhDo.TienSi }],
+  ['tt53', '21 và 22', 'Công bố và phản biện độc lập theo quy chế 2026',
+    'Yêu cầu công bố hoặc sản phẩm nghiên cứu căn cứ chuẩn chương trình và quy định của cơ sở. Quy trình có ba phản biện độc lập, ít nhất hai người ngoài cơ sở. Điều 18 Thông tư 95/2026 yêu cầu chỉnh sửa luận án và phản biện lần hai khi có ít nhất hai ý kiến không đồng ý về chất lượng chuyên môn. Mỗi luận án có tối đa hai lần phản biện độc lập. Cơ sở chỉ xét miễn phản biện khi có đủ căn cứ tại khoản 5 và 6 Điều 22.',
+    ['công bố', 'scopus', 'bài báo', 'phản biện độc lập', 'miễn phản biện', 'q1', 'q2'], { trinhDo: TrinhDo.TienSi, chuDeTraCuu: 'phanBien' }],
+  ['tt53', '23 và 25', 'Hội đồng tiến sĩ và đánh giá lại theo quy chế 2026',
+    'Hội đồng có số thành viên lẻ, từ 5 người, trong đó ít nhất 40% ngoài cơ sở. Khoản 2 Điều 23 quy định thời hạn hoạt động của hội đồng là 3 tháng kể từ quyết định thành lập. Theo khoản 3, tổ chức đánh giá trong 3 tháng từ khi có kết quả phản biện độc lập và công bố thông tin trước ít nhất 15 ngày. Theo khoản 4, phiên trực tuyến khi được phép cần 100% thành viên tham dự. Phiên trực tiếp cần ít nhất 80% thành viên có mặt, gồm chủ tịch và thư ký. Luận án đạt khi ít nhất 80% thành viên hội đồng thông qua. Có thể đánh giá lại một lần trong 6 tháng nếu hội đồng kiến nghị.',
+    ['hội đồng', 'biểu quyết', '80%', 'đánh giá lại', '40%', 'thành viên', 'trực tuyến', 'trực tiếp', 'thời hạn hoạt động', 'thành lập', 'công bố thông tin'], { trinhDo: TrinhDo.TienSi, chuDeTraCuu: 'hoiDong' }],
+  ['tt95', '19', 'Chuyển tiếp theo ngày thông báo tuyển sinh',
+    'Khóa có thông báo tuyển sinh trước 01/01/2027 có thể tiếp tục theo quy chế 2021 đến hết khóa. Khóa có thông báo từ 01/01/2027 áp dụng quy chế 53/2026 đã sửa đổi. Với người đã trúng tuyển và nhập học trước mốc này, cơ sở có thể xem xét các điều khoản có lợi theo khoản 6 Điều 34 khi đáp ứng đủ yêu cầu.',
+    ['ngày thông báo tuyển sinh', 'thông báo tuyển sinh', 'nhập học', 'khóa áp dụng', 'chuyển tiếp', '31/12/2026', '01/01/2027'], { chuDeTraCuu: 'chuyenTiep' }],
+  ['tt95', '18', 'Xử lý ý kiến phản biện độc lập không đồng ý',
+    'Điều 18 sửa khoản 4 Điều 22 của Quy chế. Khi ít nhất hai phản biện không đồng ý về chất lượng chuyên môn, nghiên cứu sinh và người hướng dẫn phải chỉnh sửa luận án để thực hiện phản biện độc lập lần thứ hai. Số lần phản biện độc lập tối đa là hai.',
+    ['hai phản biện', 'phản biện độc lập', 'không đồng ý', 'lần hai', 'chỉnh sửa'], { trinhDo: TrinhDo.TienSi, chuDeTraCuu: 'phanBien' }],
+  ['tt23', '8', 'Hướng dẫn và thời gian thực hiện luận văn thạc sĩ',
+    'Đối với chương trình định hướng nghiên cứu, thời gian thực hiện luận văn tối thiểu 6 tháng. Mỗi học viên có một hoặc hai người hướng dẫn. Một người được hướng dẫn độc lập đồng thời tối đa 5 học viên thạc sĩ. Khi đồng hướng dẫn, mỗi học viên được tính 0,5 suất cho mỗi người.',
+    ['hướng dẫn', 'đồng hướng dẫn', 'học viên thạc sĩ', 'tối đa bao nhiêu', 'thời gian thực hiện', 'làm luận văn', 'tối thiểu bao nhiêu tháng', 'định hướng nghiên cứu'], {intent:'researchTime'}],
+  ['tt53', '3', 'Thời gian đào tạo tiến sĩ theo quy chế 2026',
+    'Thời gian chuẩn của chương trình tiến sĩ là 36 đến 48 tháng. Thời gian đào tạo tính tới khi hoàn tất thủ tục trình luận án trước phản biện độc lập, tối thiểu bằng 2/3 thời gian chuẩn. Cơ sở đào tạo quy định thời gian tối đa, không vượt quá 2,5 lần thời gian chuẩn. Ví dụ nếu thời gian chuẩn là 36 tháng, giới hạn trên là 90 tháng. Phải kiểm tra hạn cụ thể của chương trình.',
+    ['thời gian đào tạo', 'thời gian chuẩn', 'mấy lần', 'bao nhiêu lần', '2,5 lần', 'hạn tối đa', 'gia hạn'], { intent:'training', trinhDo: TrinhDo.TienSi }],
+  ['tt23', '11', 'Đề án tốt nghiệp thạc sĩ định hướng ứng dụng',
+    'Đề án ứng dụng gồm 6 đến 9 tín chỉ, thực hiện ít nhất 3 tháng. Hội đồng có ít nhất 3 thành viên. Chủ tịch, thư ký và ủy viên phản biện phải có mặt. Chỉ khi có hơn 3 thành viên, người hướng dẫn mới được làm ủy viên và không được chấm điểm. Nếu chưa đạt, học viên được sửa để đánh giá lại trong 45 ngày từ phiên đầu. Không có lần thứ ba.',
+    ['đề án', 'đồ án', 'dự án tốt nghiệp', 'định hướng ứng dụng', 'đánh giá lần hai', '45 ngày'], { intent:'application', chuDeTraCuu:'hoiDong' }],
+] as const;
