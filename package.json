@@ -1,0 +1,27 @@
+{
+  "name": "qldt-saudaihoc-root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hệ thống quản lý đào tạo sau đại học tích hợp AI Tutor tra cứu điều khoản theo khóa tuyển sinh",
+  "scripts": {
+    "demo": "node scripts/demo.cjs",
+    "dev": "concurrently -n \"BACKEND,FRONTEND\" -c \"cyan,magenta\" \"npm --prefix backend run start:dev\" \"npm --prefix frontend run dev\"",
+    "dev:backend": "npm --prefix backend run start:dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "build:backend": "npm --prefix backend run build",
+    "build:all": "npm --prefix backend run build && npm --prefix frontend run build",
+    "test": "npm --prefix backend test",
+    "test:e2e": "npm --prefix backend run test:e2e",
+    "verify:win": "node demo-win/verify.cjs",
+    "test:review": "node backend/test/review-regression.cjs && node --experimental-strip-types frontend/test/publication-forecast.mjs && node --experimental-strip-types frontend/test/account-csv.mjs",
+    "eval:rag": "npm --prefix backend run eval:rag",
+    "test:browser": "npm run build:all && node backend/e2e_real_test.js --browser",
+    "demo:check": "node scripts/demo.cjs --check",
+    "setup": "node scripts/setup.cjs",
+    "check:public": "node scripts/check-public.cjs"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

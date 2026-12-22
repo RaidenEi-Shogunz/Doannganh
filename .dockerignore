@@ -1,0 +1,16 @@
+**
+!backend/
+!backend/package*.json
+!backend/tsconfig*.json
+!backend/nest-cli.json
+!backend/src/
+!backend/src/**
+!database/
+!database/seed.sql
+!demo-win/
+!demo-win/case-study.cjs
+!demo-win/reviewer.cjs
+!demo-win/docker-demo.cjs
+**/.env*
+**/*.pem
+**/*.key

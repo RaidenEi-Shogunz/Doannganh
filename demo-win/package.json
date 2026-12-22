@@ -1,0 +1,10 @@
+{
+  "name": "qldt-local-demo",
+  "version": "1.0.0",
+  "private": true,
+  "os": ["win32"],
+  "cpu": ["x64"],
+  "dependencies": {
+    "@embedded-postgres/windows-x64": "16.16.0-beta.19"
+  }
+}

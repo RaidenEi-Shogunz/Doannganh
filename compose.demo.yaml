@@ -1,0 +1,40 @@
+services:
+  demo-db:
+    image: pgvector/pgvector:0.8.7-pg16
+    environment:
+      POSTGRES_USER: qldt_demo
+      POSTGRES_DB: qldt_demo
+      POSTGRES_PASSWORD: ${DEMO_DB_PASSWORD:?Use npm run demo}
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qldt_demo -d qldt_demo"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.demo
+    environment:
+      DEMO_CONTAINER: "yes"
+      NODE_ENV: test
+      DB_HOST: demo-db
+      DB_NAME: qldt_demo
+      DB_USER: qldt_demo
+      DB_PASSWORD: ${DEMO_DB_PASSWORD:?Use npm run demo}
+    depends_on:
+      demo-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('node:fs').accessSync('/tmp/qldt-ready')"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
