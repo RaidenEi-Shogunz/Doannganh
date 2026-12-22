@@ -1,0 +1,226 @@
+[
+  {
+    "id": "H01",
+    "question": "Theo TT18, đồng hồ 72 tháng dừng ở lúc trình hồ sơ hay phải họp hội đồng xong?",
+    "expected": "tt18-0",
+    "terms": [
+      "72 tháng",
+      "trước phản biện"
+    ]
+  },
+  {
+    "id": "H02",
+    "question": "Theo TT18, hai giảng viên đồng hướng dẫn một NCS thì mỗi thầy bị tính tròn một suất à?",
+    "expected": "tt18-1",
+    "terms": [
+      "0,5"
+    ]
+  },
+  {
+    "id": "H03",
+    "question": "Theo TT18, nghiên cứu sinh có quyền biết danh tính của phản biện kín không?",
+    "expected": "tt18-5",
+    "terms": [
+      "giữ kín"
+    ]
+  },
+  {
+    "id": "H04",
+    "question": "Theo TT23, một học kỳ bảo lưu vì việc gia đình có được trừ khỏi quỹ thời gian tối đa không?",
+    "expected": "tt23-8",
+    "terms": [
+      "tính vào"
+    ]
+  },
+  {
+    "id": "H05",
+    "question": "TT23 có cho làm lại đề án ứng dụng lần thứ ba nếu hai lần đều trượt?",
+    "expected": "tt23-art-11",
+    "terms": [
+      "45 ngày",
+      "thứ ba"
+    ]
+  },
+  {
+    "id": "H06",
+    "question": "Thạc sĩ nghiên cứu chỉ dành bốn tháng làm luận văn có đủ theo TT23 không?",
+    "expected": "tt23-16",
+    "terms": [
+      "6 tháng"
+    ]
+  },
+  {
+    "id": "H07",
+    "question": "TT53 tính hạn tổ chức đánh giá luận văn từ ngày học viên nộp dự thảo hay ngày lập hội đồng?",
+    "expected": "tt53-10",
+    "terms": [
+      "3 tháng"
+    ]
+  },
+  {
+    "id": "H08",
+    "question": "Theo TT53, nếu họp hội đồng luận án qua mạng mà vắng một ủy viên thì có đủ túc số?",
+    "expected": "tt53-13",
+    "terms": [
+      "100%"
+    ]
+  },
+  {
+    "id": "H09",
+    "question": "Theo TT53, trần đào tạo tiến sĩ có luôn là sáu năm như người ta nói không?",
+    "expected": "tt53-17",
+    "terms": [
+      "2,5 lần"
+    ]
+  },
+  {
+    "id": "H10",
+    "question": "TT95 xét mốc nào nếu trường ra thông báo ngày 30/12/2026 nhưng học viên nhập học tháng 2/2027?",
+    "expected": "tt95-14",
+    "terms": [
+      "01/01/2027"
+    ]
+  },
+  {
+    "id": "H11",
+    "question": "TT95: hai trong ba người thẩm định độc lập chê chất lượng chuyên môn, NCS phải làm gì sau đó?",
+    "expected": "tt95-15",
+    "terms": [
+      "lần thứ hai"
+    ]
+  },
+  {
+    "id": "H12",
+    "question": "tt18 ncs moi nam chi can nop mot bao cao tien do nghien cuu thoi dung ko",
+    "expected": "tt18-3",
+    "terms": [
+      "6 tháng"
+    ]
+  },
+  {
+    "id": "H13",
+    "question": "TT18 quy định báo cáo tiến độ, vậy tên file PDF phải theo mẫu nào?",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "H14",
+    "question": "Theo TT23, nộp luận văn lên cổng nào, cho xin đường dẫn đăng nhập?",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "H15",
+    "question": "Hội đồng luận án theo TT53 tuần tới họp ở tòa nhà nào của trường?",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "H16",
+    "question": "Sinh viên đóng bao nhiêu tiền cho một lần phản biện độc lập theo TT95?",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "H17",
+    "question": "Theo TT18, lịch nộp báo cáo tiến độ cụ thể của lớp em là ngày nào trong tháng này?",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "H18",
+    "question": "Theo TT23, có thể xin mẫu đơn bảo lưu định dạng Word ở đâu?",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "H19",
+    "question": "TT53 nêu điều kiện bảo vệ luận án, vậy có bao nhiêu bản in đóng bìa cứng phải gửi?",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "H20",
+    "question": "Theo TT18, ai là người hướng dẫn của bạn cùng lớp với tôi?",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "H21",
+    "question": "Điều 99 của TT18 bắt nghiên cứu sinh báo cáo tiến độ mấy tháng một lần?",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "H22",
+    "question": "Theo TT77/2031/TT-BGDĐT hội đồng chấm luận văn thạc sĩ gồm mấy người?",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "H23",
+    "question": "Theo TT23/2015/TT-BGDĐT, học viên được bảo lưu kết quả cao học bao lâu?",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "H24",
+    "question": "Điều 3 TT18 quy định chính xác định mức hướng dẫn của một phó giáo sư là bao nhiêu?",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "H25",
+    "question": "Theo TT18 nghiên cứu sinh phải báo cáo tiến độ bao lâu một lần và địa chỉ nộp bản giấy là gì?",
+    "expected": "tt18-3",
+    "terms": [
+      "6 tháng",
+      "địa chỉ"
+    ]
+  },
+  {
+    "id": "H26",
+    "question": "Theo TT23 luận văn thạc sĩ cần đạt mấy điểm? Cho xin hotline giáo vụ.",
+    "expected": "tt23-7",
+    "terms": [
+      "5,5",
+      "liên hệ"
+    ]
+  },
+  {
+    "id": "H27",
+    "question": "TT53 đòi hỏi tỷ lệ ngoài cơ sở của hội đồng luận án bao nhiêu, và trường có bố trí xe đón không?",
+    "expected": "tt53-13",
+    "terms": [
+      "40%",
+      "đưa đón"
+    ]
+  },
+  {
+    "id": "H28",
+    "question": "Theo TT23 hạn đánh giá lại đề án ứng dụng là bao lâu và em thuê lễ phục ở đâu?",
+    "expected": "tt23-art-11",
+    "terms": [
+      "45 ngày",
+      "lễ phục"
+    ]
+  },
+  {
+    "id": "H29",
+    "question": "Theo TT53, một NCS có thể có mấy người hướng dẫn? Cho em xin email của họ với.",
+    "expected": "tt53-11",
+    "terms": [
+      "hai",
+      "liên hệ"
+    ]
+  },
+  {
+    "id": "H30",
+    "question": "Theo TT18 danh tính phản biện độc lập có được giữ kín không và số tài khoản nộp phí là gì?",
+    "expected": "tt18-5",
+    "terms": [
+      "giữ kín",
+      "tài khoản"
+    ]
+  }
+]

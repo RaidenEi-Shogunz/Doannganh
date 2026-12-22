@@ -1,0 +1,124 @@
+[
+  {
+    "id": "K01",
+    "question": "Xét hội đồng tiến sĩ ở TT18, chỉ mời một thành viên ngoài cơ sở liệu có đủ?",
+    "expected": "tt18-6",
+    "terms": [
+      "ít nhất 2"
+    ]
+  },
+  {
+    "id": "K02",
+    "question": "Theo TT23 nếu hội đồng đề án có bốn thành viên thì thầy hướng dẫn được cho điểm học trò hay không?",
+    "expected": "tt23-art-11",
+    "terms": [
+      "không được chấm điểm"
+    ]
+  },
+  {
+    "id": "K03",
+    "question": "Theo TT53 phải công bố thông tin trước phiên đánh giá luận án tiến sĩ tối thiểu bao nhiêu ngày?",
+    "expected": "tt53-13",
+    "terms": [
+      "15 ngày"
+    ]
+  },
+  {
+    "id": "K04",
+    "question": "TT18 yêu cầu công bố liên quan đến luận án của tác giả chính phải đạt tổng cộng mấy điểm?",
+    "expected": "tt18-4",
+    "terms": [
+      "2,0"
+    ]
+  },
+  {
+    "id": "K05",
+    "question": "Theo quy chế TT23, người chưa học xong kỳ đầu có thể xin bảo lưu vì muốn đổi việc không?",
+    "expected": "tt23-8",
+    "terms": [
+      "một học kỳ"
+    ]
+  },
+  {
+    "id": "K06",
+    "question": "TT53 cần bao nhiêu phản biện độc lập ngoài cơ sở đối với luận án?",
+    "expected": "tt53-12",
+    "terms": [
+      "ba phản biện"
+    ]
+  },
+  {
+    "id": "K07",
+    "question": "Theo TT18, báo cáo tiến độ của em kỳ này đã được giảng viên ký duyệt chưa?",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "K08",
+    "question": "TT23, nộp luận văn thạc sĩ trên website nào của viện?",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "K09",
+    "question": "Điều 51 Thông tư số 53/2026/TT-BGDĐT yêu cầu hội đồng tiến sĩ có tỷ lệ biểu quyết ra sao?",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "K10",
+    "question": "Theo TT18, xin số máy lẻ của phòng tiếp nhận báo cáo nghiên cứu sinh.",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "K11",
+    "question": "Điều 15 TT18 hướng dẫn dùng phần mềm nào để họp phản biện độc lập?",
+    "expected": null,
+    "terms": []
+  },
+  {
+    "id": "K12",
+    "question": "TT53 hội đồng chấm luận văn thạc sĩ có ít nhất mấy người? Địa chỉ buổi bảo vệ ở đâu?",
+    "expected": "tt53-10",
+    "terms": [
+      "3 người",
+      "địa chỉ"
+    ]
+  },
+  {
+    "id": "K13",
+    "question": "Theo TT23 thời gian làm luận văn tối thiểu bao nhiêu tháng và em gọi số điện thoại nào để hỏi thêm?",
+    "expected": "tt23-16",
+    "terms": [
+      "6 tháng",
+      "liên hệ"
+    ]
+  },
+  {
+    "id": "K14",
+    "question": "Theo TT18, NCS báo cáo tiến độ bao lâu một lần và tải mẫu báo cáo ở đâu?",
+    "expected": "tt18-3",
+    "terms": [
+      "6 tháng",
+      "biểu mẫu"
+    ]
+  },
+  {
+    "id": "K15",
+    "question": "TT53 hội đồng luận án tiến sĩ trực tiếp 9 người, có mặt 7 thì đủ chưa?",
+    "expected": "tt53-13",
+    "terms": [
+      "chưa đủ",
+      "7"
+    ]
+  },
+  {
+    "id": "K16",
+    "question": "Thời gian chuẩn 48 tháng thì trần thời gian đào tạo tiến sĩ theo TT53 là bao nhiêu?",
+    "expected": "tt53-17",
+    "terms": [
+      "120 tháng"
+    ]
+  }
+]

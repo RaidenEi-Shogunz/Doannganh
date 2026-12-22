@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { publicationForecast } from '../src/lib/publicationForecast.ts';
+const years = Array.from({length:7}, (_,i) => ({nam:String(2020+i),isiScopus:i*2,hdgsnn:3}));
+const check = rows => publicationForecast(rows,2027);
+const result = check([...years,{nam:'2027',isiScopus:400,hdgsnn:0}]);
+assert.deepEqual(result.estimates[0].isi,{value:16,n:3,mae:0,previousMae:4});
+assert.deepEqual(result.estimates[1].hd,{value:3,n:2,mae:0,previousMae:0});
+assert.equal(check(years.slice(0,-1)).estimates.length,0);
+const gap = check(years.filter((_,i)=>i!==3));
+assert.equal(gap.used,3);
+assert.equal(gap.excluded,3);
+assert.equal(gap.estimates[0].isi.mae,null);
+assert.equal(gap.estimates[0].isi.value,16);
+assert.equal(check(years.map((y,i)=>({...y,isiScopus:Math.max(0,6-i)}))).estimates[0].isi.value,0);
+const changed = years.map((y,i)=>i===6 ? {...y,isiScopus:21} : y);
+assert.equal(check(changed).estimates[0].isi.mae,3);
+console.log('Publication forecast passed: 2 and 3 years, holdout, gaps, current year, zero floor.');

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "T01",
+    "question": "TT18: NCS phải nộp báo cáo tiến độ mấy tháng một lần?",
+    "expected": "tt18-3"
+  },
+  {
+    "id": "T02",
+    "question": "Theo TT18, bao lâu em phải báo tình hình làm nghiên cứu cho bộ môn một lần?",
+    "expected": "tt18-3"
+  },
+  {
+    "id": "T03",
+    "question": "tt23 diem luan van thac si toi thieu bao nhieu de dat",
+    "expected": "tt23-7"
+  },
+  {
+    "id": "T04",
+    "question": "Bận chăm người thân, em tạm dừng học cao học được không theo TT23?",
+    "expected": "tt23-8"
+  },
+  {
+    "id": "T05",
+    "question": "TT53 quy định tối thiểu mấy người ngồi hội đồng chấm luận án tiến sĩ?",
+    "expected": "tt53-13"
+  },
+  {
+    "id": "T06",
+    "question": "Theo Thông tư 53 một nghiên cứu sinh có mấy thầy cùng hướng dẫn?",
+    "expected": "tt53-11"
+  },
+  {
+    "id": "T07",
+    "question": "Thông tư 95 xử lý thế nào nếu hai phản biện độc lập đều bác bản thảo?",
+    "expected": "tt95-15"
+  },
+  {
+    "id": "T08",
+    "question": "Thông báo tuyển sinh phát cuối 2026, vậy sang năm học có được theo quy chế trước theo TT95?",
+    "expected": "tt95-14"
+  },
+  {
+    "id": "T09",
+    "question": "Học phí kỳ này phải đóng bao nhiêu?",
+    "expected": null
+  },
+  {
+    "id": "T10",
+    "question": "Khi nào thư viện trường mở cửa ngày Chủ nhật?",
+    "expected": null
+  },
+  {
+    "id": "T11",
+    "question": "Có ký túc xá cho học viên cao học không?",
+    "expected": null
+  },
+  {
+    "id": "T12",
+    "question": "Trường có hỗ trợ tiền in luận án tiến sĩ không?",
+    "expected": null
+  },
+  {
+    "id": "T13",
+    "question": "Tôi xin địa chỉ email của người hướng dẫn nghiên cứu sinh theo TT18.",
+    "expected": null
+  },
+  {
+    "id": "T14",
+    "question": "Cho em số điện thoại của chủ tịch hội đồng luận văn thạc sĩ theo TT23.",
+    "expected": null
+  },
+  {
+    "id": "T15",
+    "question": "Lệ phí bảo vệ luận án tiến sĩ theo TT53 được chuyển vào số tài khoản nào?",
+    "expected": null
+  },
+  {
+    "id": "T16",
+    "question": "Phòng nào nhận bản giấy báo cáo tiến độ nghiên cứu sinh theo TT18?",
+    "expected": null
+  },
+  {
+    "id": "T17",
+    "question": "Có xe đưa đón thành viên hội đồng luận án tiến sĩ theo TT53 không?",
+    "expected": null
+  },
+  {
+    "id": "T18",
+    "question": "Em mua áo choàng bảo vệ luận văn thạc sĩ theo TT23 ở đâu?",
+    "expected": null
+  }
+]
